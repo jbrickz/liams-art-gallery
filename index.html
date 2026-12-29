@@ -839,7 +839,13 @@ document.getElementById("drawerBody").addEventListener("click", function(e){
 });
 
 /* money jars — example prices only, final prices are set with Liam's dad */
-function renderJars(){\  var parts = [["college",0.7],["future",0.2],["choc",0.1]];\  parts.forEach(function(p){\    document.getElementById("bar-" + p[0]).style.width = Math.max(p[1]*100, 6) + "%";\  });\}\\var drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim");
+function renderJars(){
+  var parts = [["college",0.7],["future",0.2],["choc",0.1]];
+  parts.forEach(function(p){
+    document.getElementById("bar-" + p[0]).style.width = Math.max(p[1]*100, 6) + "%";
+  });
+}
+var drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim");
 function setDrawer(open){
   drawer.classList.toggle("open", open);
   scrim.classList.toggle("open", open);
