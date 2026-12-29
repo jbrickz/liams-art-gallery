@@ -427,14 +427,9 @@ footer p{max-width:38rem;margin:8px auto 0;font-size:.94rem}
     <div class="sec-head">
       <svg class="scribble" viewBox="0 0 150 14" aria-hidden="true"><path d="M3 10c18-8 30 4 48-3s34 5 50-2 30 4 46-2"/></svg>
       <h2>Where the money goes</h2>
-      <p>Buying a drawing isn't just buying a drawing. It's a head start — saved up by a grown-up, with a little left over for the important stuff. Here's a suggested way to split each sale; Liam's family sets the real rule. Tap an example price to see it work:</p>
+      <p>Buying a drawing isn't just buying a drawing. It's a head start — saved up by a grown-up, with a little left over for the important stuff. Here's a suggested way to split each sale; Liam's family sets the real rule.</p>
     </div>
-    <div class="example-row" role="group" aria-label="Example sale price">
-      <span>Example sale:</span>
-      <button class="amt-chip" type="button" data-amt="10" aria-pressed="false">$10</button>
-      <button class="amt-chip" type="button" data-amt="20" aria-pressed="true">$20</button>
-      <button class="amt-chip" type="button" data-amt="50" aria-pressed="false">$50</button>
-    </div>
+    
     <div class="jars">
       <div class="jar">
         <div class="icon" style="background:#ffe9a8"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#161a24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/><path d="M22 8v6"/></svg></div>
@@ -442,15 +437,15 @@ footer p{max-width:38rem;margin:8px auto 0;font-size:.94rem}
         <p>Most of every sale gets put away for college — or whatever big dream Liam is chasing by then.</p>
         <div class="pct">70<small>% suggested</small></div>
         <div class="bar"><i id="bar-college" style="background:var(--red)"></i></div>
-        <div class="jar-amt" id="amt-college"></div>
+        
       </div>
       <div class="jar">
         <div class="icon" style="background:#ffd3d6"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#161a24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
-        <h3>Car &amp; house fund</h3>
-        <p>A slice saved for grown-up Liam: first car, first place, first big “I did that myself.”</p>
+        <h3>Car fund</h3>
+        <p>A slice saved for grown-up Liam: his first car — a first big “I did that myself.”</p>
         <div class="pct">20<small>% suggested</small></div>
         <div class="bar"><i id="bar-future" style="background:var(--blue)"></i></div>
-        <div class="jar-amt" id="amt-future"></div>
+        
       </div>
       <div class="jar">
         <div class="icon" style="background:#c3d9ef"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#161a24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M4 11h16M9 7v13M15 7v13"/></svg></div>
@@ -458,10 +453,10 @@ footer p{max-width:38rem;margin:8px auto 0;font-size:.94rem}
         <p>The artist gets paid, too. A few bucks from every sale is Liam's to spend right now — probably on chocolate.</p>
         <div class="pct">10<small>% suggested</small></div>
         <div class="bar"><i id="bar-choc" style="background:var(--gold)"></i></div>
-        <div class="jar-amt" id="amt-choc"></div>
+        
       </div>
     </div>
-    <p class="split-note" id="splitNote"></p>
+    
   </div>
 </section>
 
@@ -560,7 +555,7 @@ footer p{max-width:38rem;margin:8px auto 0;font-size:.94rem}
     <select id="buyerFund">
       <option>Liam's choice — split it between the jars</option>
       <option>The college jar</option>
-      <option>Car &amp; house fund</option>
+      <option>Car fund</option>
       <option>Chocolate money</option>
     </select>
     <label for="buyerMsg">Message (optional)</label>
@@ -667,7 +662,7 @@ var requestedIds = [];
 var filter = "all";
 var saleFilter = "all";
 var modalId = null;
-var exampleAmt = 20;
+
 
 var grid = document.getElementById("grid");
 var toastEl = document.getElementById("toast");
@@ -800,26 +795,7 @@ document.getElementById("drawerBody").addEventListener("click", function(e){
 });
 
 /* money jars — example prices only, final prices are set with Liam's dad */
-function renderJars(){
-  var parts = [["college",0.7],["future",0.2],["choc",0.1]];
-  parts.forEach(function(p){
-    document.getElementById("bar-" + p[0]).style.width = Math.max(p[1]*100, 6) + "%";
-    document.getElementById("amt-" + p[0]).textContent = money(exampleAmt * p[1]) + " of a " + money(exampleAmt) + " sale";
-  });
-  document.getElementById("splitNote").innerHTML =
-    'On an example <strong>' + money(exampleAmt) + '</strong> sale, that\'s <strong>' + money(exampleAmt*0.7) +
-    '</strong> toward college, <strong>' + money(exampleAmt*0.2) + '</strong> toward a car and a house, and <strong>' +
-    money(exampleAmt*0.1) + '</strong> of well-earned chocolate. Final prices are set with Liam\'s dad.';
-}
-document.querySelectorAll(".amt-chip").forEach(function(chip){
-  chip.addEventListener("click", function(){
-    exampleAmt = parseFloat(chip.getAttribute("data-amt"));
-    document.querySelectorAll(".amt-chip").forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
-    renderJars();
-  });
-});
-
-var drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim");
+function renderJars(){\  var parts = [["college",0.7],["future",0.2],["choc",0.1]];\  parts.forEach(function(p){\    document.getElementById("bar-" + p[0]).style.width = Math.max(p[1]*100, 6) + "%";\  });\}\\var drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim");
 function setDrawer(open){
   drawer.classList.toggle("open", open);
   scrim.classList.toggle("open", open);
