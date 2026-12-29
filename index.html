@@ -314,6 +314,7 @@ footer p{max-width:38rem;margin:8px auto 0;font-size:.94rem}
     <a class="logo" href="#top">Liam's Art<span class="dot">.</span></a>
     <div class="nav-links">
       <a href="#sketches">First sketches</a>
+      <a href="#shop">Shop</a>
       <a href="#forsale" class="hide-s">For sale</a>
       <a href="#about" class="hide-s">About Liam</a>
       <a href="#money" class="hide-s">Where it goes</a>
@@ -339,8 +340,8 @@ footer p{max-width:38rem;margin:8px auto 0;font-size:.94rem}
       </div>
       <p class="lede">The drawings covering this page are Liam's <strong>first sketches</strong> — Tupac, Lil Peep, a whole city down to the Food Lion, and a grin you can't forget. They're the “okay, this kid's got talent” drawings, so they're <strong>not for sale</strong>. They're here for family in <strong>Panama and everywhere else</strong> to see what Liam can do — and now there are <strong>eight real pieces</strong> hanging on the for-sale wall below, from a giant blue flower to Pirate Dalí.</p>
       <div class="cta-row">
-        <a class="btn primary" href="#forsale">See what's for sale ↓</a>
-        <a class="btn" href="#sketches">The first sketches</a>
+        <a class="btn primary" href="#shop">Shop magnets &amp; prints ↓</a>
+        <a class="btn" href="#forsale">See what's for sale</a>
         <a class="btn" href="#how">How buying works</a>
       </div>
       <p class="hero-note"><span class="hand">psst —</span> the background is Liam's own art. Tap any sketch to see it big.</p>
@@ -373,6 +374,18 @@ footer p{max-width:38rem;margin:8px auto 0;font-size:.94rem}
       <button class="chip" type="button" data-filter="City" aria-pressed="false">City</button>
     </div>
     <div class="grid" id="sketchGrid"></div>
+  </div>
+</section>
+
+<section id="shop" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <svg class="scribble" viewBox="0 0 150 14" aria-hidden="true"><path d="M3 10c18-8 30 4 48-3s34 5 50-2 30 4 46-2"/></svg>
+      <h2>Liam's shop — magnets &amp; prints</h2>
+      <p><strong>New!</strong> Liam's art on magnets and prints — made to order, paid online through Square, and shipped to your door. Every price already includes US shipping. The original paintings still go through Liam's dad, down on the for-sale wall.</p>
+    </div>
+    <div class="grid" id="shopGrid"></div>
+    <p class="price-note"><span class="hand">how it works —</span> tap <strong>Buy</strong>, pay on Square's secure page, and leave your shipping address. Your magnet or print is printed after you order and ships within about a week. A magnet or print is a copy to enjoy — the original artwork stays with Liam.</p>
   </div>
 </section>
 
@@ -473,7 +486,8 @@ footer p{max-width:38rem;margin:8px auto 0;font-size:.94rem}
       <div class="step"><div class="num">three!</div><h3>Liam's dad follows up</h3><p>Liam's dad (a grown-up) contacts you to confirm the price and arrange payment and delivery or pickup.</p></div>
     </div>
   </div>
-</section>
+<p class="price-note"><span class="hand">in a hurry? —</span> magnets and prints in <a href="#shop"><strong>Liam's Shop</strong></a> can be bought online right away. The three steps above are for the original pieces.</p>
+  </section>
 
 <section id="commission" style="padding-top:0">
   <div class="wrap">
@@ -657,6 +671,36 @@ var ART = [
    alt:"Liam's canvas painting of a mustached man's face in profile beside tall green pine trees, with a blue sky and a big orange sun above",
    desc:"A mustached man in profile, looking out past tall green pines under a bright blue sky and a big orange sun. Liam signed it in the bottom corner."}
 ];
+var SHOP = {
+ "blue-flower":[{label:"Die-Cut Magnet 4x4", price:12.99, url:"https://square.link/u/AruuuWpy"}],
+ "red-shirt-portrait":[{label:"Die-Cut Magnet 4x4", price:12.99, url:"https://square.link/u/MhlLtH6H"}],
+ "pirate-dali":[{label:"Die-Cut Magnet 4x4", price:12.99, url:"https://square.link/u/1Ye02IGd"}],
+ "orange-sun":[{label:"Die-Cut Magnet 4x4", price:12.99, url:"https://square.link/u/5rKF9d6g"}],
+ "lionel-messi":[{label:"Die-Cut Magnet 4x4", price:12.99, url:"https://square.link/u/Rit7Dqli"}],
+ "purple-face":[{label:"Die-Cut Magnet 4x4", price:12.99, url:"https://square.link/u/kwNWPW1B"},
+               {label:"Poster 8x10", price:19.99, url:"https://square.link/u/zl9DZldP"},
+               {label:"Canvas 8x10", price:44.99, url:"https://square.link/u/8oVS3II5"}],
+ "two-trees":[{label:"Die-Cut Magnet 4x4", price:12.99, url:"https://square.link/u/X5Cg1E0Z"}],
+ "man-in-the-pines":[{label:"Die-Cut Magnet 4x4", price:12.99, url:"https://square.link/u/f9v5bVm9"}]
+};
+function renderShop(){
+  var html = "";
+  ART.forEach(function(a){
+    (SHOP[a.id] || []).forEach(function(p){
+      html += '<article class="art">'
+        + '<div class="imgwrap"><img src="' + a.img + '" alt="' + esc(a.alt) + '">'
+        + '<span class="price-tag">' + money(p.price) + '</span></div>'
+        + '<div class="art-body">'
+        + '<h3>' + esc(a.title) + ' — ' + esc(p.label) + '</h3>'
+        + '<div class="art-meta"><span class="sku">' + esc(a.sku) + '</span> Made to order · US shipping included</div>'
+        + '<p>Liam\'s artwork as a ' + esc(p.label.toLowerCase()) + ' — printed after you order and shipped to your door.</p>'
+        + '<div class="art-actions">'
+        + '<a class="btn primary" href="' + p.url + '" target="_blank" rel="noopener">Buy — ' + money(p.price) + '</a>'
+        + '</div></div></article>';
+    });
+  });
+  document.getElementById("shopGrid").innerHTML = html;
+}
 var picks = [];
 var requestedIds = [];
 var filter = "all";
@@ -951,6 +995,7 @@ document.getElementById("postForm").addEventListener("submit", function(e){
 
 sync();
 renderSketches();
+renderShop();
 renderJars();
 </script>
 </body>
